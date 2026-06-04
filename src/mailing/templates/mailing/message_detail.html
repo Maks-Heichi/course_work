@@ -1,0 +1,7 @@
+{% extends "mailing/base.html" %}
+
+{% block content %}
+<h1>{{ message_obj.subject }}</h1>
+<p>{{ message_obj.body }}</p>
+<a href="{% url 'mailing:message_list' %}">Назад</a>
+{% endblock %}

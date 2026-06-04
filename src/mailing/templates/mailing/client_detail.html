@@ -1,0 +1,8 @@
+{% extends "mailing/base.html" %}
+
+{% block content %}
+<h1>{{ client.full_name }}</h1>
+<p>Email: {{ client.email }}</p>
+<p>Комментарий: {{ client.comment|default:"нет" }}</p>
+<a href="{% url 'mailing:client_list' %}">Назад</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "mailing/base.html" %}
+
+{% block content %}
+<h1>Главная</h1>
+<ul>
+    <li>Всего рассылок: <b>{{ total_mailings }}</b></li>
+    <li>Активных (Запущена): <b>{{ active_mailings }}</b></li>
+    <li>Уникальных получателей: <b>{{ unique_recipients }}</b></li>
+</ul>
+<p>
+    <a class="btn" href="{% url 'mailing:client_create' %}">+ Клиент</a>
+    <a class="btn" href="{% url 'mailing:message_create' %}">+ Сообщение</a>
+    <a class="btn" href="{% url 'mailing:mailing_create' %}">+ Рассылка</a>
+</p>
+{% endblock %}
