@@ -1,2 +1,4 @@
-# Версии библиотек для проекта (установка: pip install -r requirements.txt)
+# Установка: pip install -r requirements.txt
 Django==6.0.6
+psycopg2-binary==2.9.10
+python-dotenv==1.2.2
