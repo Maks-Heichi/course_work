@@ -1,8 +1,11 @@
 {% extends "mailing/base.html" %}
+{% load mailing_tags %}
 
 {% block content %}
 <h1>Рассылки</h1>
+{% if not user|is_manager_user %}
 <a class="btn" href="{% url 'mailing:mailing_create' %}">Создать</a>
+{% endif %}
 <table>
     <tr><th>ID</th><th>Сообщение</th><th>Статус</th><th></th></tr>
     {% for mailing in mailings %}
@@ -11,9 +14,11 @@
         <td>{{ mailing.message.subject }}</td>
         <td>{{ mailing.status }}</td>
         <td>
-            <a href="{% url 'mailing:mailing_detail' mailing.pk %}">смотреть</a> |
-            <a href="{% url 'mailing:mailing_update' mailing.pk %}">изменить</a> |
+            <a href="{% url 'mailing:mailing_detail' mailing.pk %}">смотреть</a>
+            {% if not user|is_manager_user %}
+             | <a href="{% url 'mailing:mailing_update' mailing.pk %}">изменить</a> |
             <a href="{% url 'mailing:mailing_delete' mailing.pk %}">удалить</a>
+            {% endif %}
         </td>
     </tr>
     {% empty %}

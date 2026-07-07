@@ -1,3 +1,4 @@
+{% load mailing_tags %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,7 +9,10 @@
         nav a { margin-right: 15px; }
         table { border-collapse: collapse; width: 100%; margin-top: 15px; }
         th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        .msg { padding: 10px; background: #e8f5e9; margin-bottom: 15px; }
+        .msg { padding: 10px; margin-bottom: 15px; }
+        .msg-success { background: #e8f5e9; }
+        .msg-error { background: #ffebee; }
+        .msg-warning { background: #fff8e1; }
         .btn { display: inline-block; padding: 8px 12px; background: #1976d2; color: #fff; text-decoration: none; border: none; cursor: pointer; }
         .btn-red { background: #c62828; }
     </style>
@@ -20,12 +24,26 @@
         <a href="{% url 'mailing:client_list' %}">Клиенты</a>
         <a href="{% url 'mailing:message_list' %}">Сообщения</a>
         <a href="{% url 'mailing:mailing_list' %}">Рассылки</a>
+        <a href="{% url 'mailing:statistics' %}">Статистика</a>
+        {% if user.is_authenticated %}
+            {% if user|is_manager_user %}
+                <a href="{% url 'mailing:manager_users' %}">Пользователи</a>
+            {% endif %}
+            <span>{{ user.email }}</span>
+            <form method="post" action="{% url 'users:logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn">Выйти</button>
+            </form>
+        {% else %}
+            <a href="{% url 'users:login' %}">Войти</a>
+            <a href="{% url 'users:register' %}">Регистрация</a>
+        {% endif %}
     </nav>
     <hr>
 
     {% if messages %}
         {% for message in messages %}
-            <div class="msg">{{ message }}</div>
+            <div class="msg msg-{{ message.tags }}">{{ message }}</div>
         {% endfor %}
     {% endif %}
 

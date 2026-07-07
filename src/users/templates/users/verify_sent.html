@@ -1,0 +1,7 @@
+{% extends "mailing/base.html" %}
+
+{% block content %}
+<h1>Подтвердите email</h1>
+<p>Мы отправили письмо со ссылкой для подтверждения. После этого можно войти.</p>
+<p><a href="{% url 'users:login' %}">Перейти ко входу</a></p>
+{% endblock %}

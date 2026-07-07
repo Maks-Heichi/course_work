@@ -1,9 +1,11 @@
 {% extends "mailing/base.html" %}
+{% load mailing_tags %}
 
 {% block content %}
 <h1>Рассылка #{{ mailing.pk }}</h1>
 <p>Сообщение: {{ mailing.message.subject }}</p>
 <p>Статус: {{ mailing.status }}</p>
+<p>Активна: {{ mailing.is_enabled|yesno:"да,нет" }}</p>
 <p>Начало: {{ mailing.start_time }}</p>
 <p>Конец: {{ mailing.end_time }}</p>
 <p>Получатели:</p>
@@ -15,10 +17,19 @@
     {% endfor %}
 </ul>
 
+{% if can_edit %}
 <form method="post" action="{% url 'mailing:mailing_send' mailing.pk %}">
     {% csrf_token %}
     <button type="submit" class="btn">Отправить рассылку</button>
 </form>
+{% endif %}
+
+{% if user|is_manager_user and mailing.is_enabled %}
+<form method="post" action="{% url 'mailing:manager_disable_mailing' mailing.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-red">Отключить рассылку</button>
+</form>
+{% endif %}
 
 <h2>Попытки отправки</h2>
 <table>
