@@ -1,0 +1,11 @@
+{% extends "mailing/base.html" %}
+
+{% block content %}
+<h1>Статистика</h1>
+<ul>
+    <li>Успешных попыток: <b>{{ success_attempts }}</b></li>
+    <li>Неуспешных попыток: <b>{{ failed_attempts }}</b></li>
+    <li>Отправлено сообщений: <b>{{ sent_messages }}</b></li>
+</ul>
+<a href="{% url 'mailing:home' %}">На главную</a>
+{% endblock %}

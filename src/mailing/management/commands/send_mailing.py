@@ -3,7 +3,7 @@
 from django.core.management.base import BaseCommand, CommandError
 
 from mailing.models import Mailing
-from mailing.views import send_mailing
+from mailing.services import send_mailing
 
 
 class Command(BaseCommand):
@@ -21,5 +21,11 @@ class Command(BaseCommand):
         if not mailing.recipients.exists():
             raise CommandError("Нет получателей")
 
-        ok, err = send_mailing(mailing)
+        result = send_mailing(mailing)
+        if result is None:
+            raise CommandError(
+                "Отправка не разрешена: текущее время вне периода рассылки."
+            )
+
+        ok, err = result
         self.stdout.write(f"Успешно: {ok}, ошибок: {err}. Статус: {mailing.status}")

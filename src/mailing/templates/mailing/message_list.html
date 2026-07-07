@@ -1,17 +1,22 @@
 {% extends "mailing/base.html" %}
+{% load mailing_tags %}
 
 {% block content %}
 <h1>Сообщения</h1>
+{% if not user|is_manager_user %}
 <a class="btn" href="{% url 'mailing:message_create' %}">Добавить</a>
+{% endif %}
 <table>
     <tr><th>Тема</th><th></th></tr>
     {% for message_obj in messages_list %}
     <tr>
         <td>{{ message_obj.subject }}</td>
         <td>
-            <a href="{% url 'mailing:message_detail' message_obj.pk %}">смотреть</a> |
-            <a href="{% url 'mailing:message_update' message_obj.pk %}">изменить</a> |
+            <a href="{% url 'mailing:message_detail' message_obj.pk %}">смотреть</a>
+            {% if not user|is_manager_user %}
+             | <a href="{% url 'mailing:message_update' message_obj.pk %}">изменить</a> |
             <a href="{% url 'mailing:message_delete' message_obj.pk %}">удалить</a>
+            {% endif %}
         </td>
     </tr>
     {% empty %}

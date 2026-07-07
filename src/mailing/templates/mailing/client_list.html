@@ -1,8 +1,11 @@
 {% extends "mailing/base.html" %}
+{% load mailing_tags %}
 
 {% block content %}
 <h1>Клиенты</h1>
+{% if not user|is_manager_user %}
 <a class="btn" href="{% url 'mailing:client_create' %}">Добавить</a>
+{% endif %}
 <table>
     <tr><th>ФИО</th><th>Email</th><th></th></tr>
     {% for client in clients %}
@@ -10,9 +13,11 @@
         <td>{{ client.full_name }}</td>
         <td>{{ client.email }}</td>
         <td>
-            <a href="{% url 'mailing:client_detail' client.pk %}">смотреть</a> |
-            <a href="{% url 'mailing:client_update' client.pk %}">изменить</a> |
+            <a href="{% url 'mailing:client_detail' client.pk %}">смотреть</a>
+            {% if not user|is_manager_user %}
+             | <a href="{% url 'mailing:client_update' client.pk %}">изменить</a> |
             <a href="{% url 'mailing:client_delete' client.pk %}">удалить</a>
+            {% endif %}
         </td>
     </tr>
     {% empty %}
